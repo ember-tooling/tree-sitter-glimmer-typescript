@@ -44,6 +44,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Set up tree-sitter
         uses: tree-sitter/setup-action/cli@v2
+        with:
+          # Must match tree-sitter-cli in pnpm-lock.yaml, which generated src/parser.c.
+          tree-sitter-ref: v0.24.3
       - uses: actions/setup-node@v4
       - run: npm install
       - name: Run tests
