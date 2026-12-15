@@ -47,8 +47,12 @@ jobs:
         with:
           # Must match tree-sitter-cli in pnpm-lock.yaml, which generated src/parser.c.
           tree-sitter-ref: v0.24.3
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
       - uses: actions/setup-node@v4
-      - run: npm install
+      # grammar.js extends tree-sitter-typescript, so the locked version must generate src/parser.c.
+      - run: pnpm install --frozen-lockfile
       - name: Run tests
         uses: tree-sitter/parser-test-action@v2
         with:
