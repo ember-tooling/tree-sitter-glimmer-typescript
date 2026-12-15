@@ -2,6 +2,10 @@
  *
  * from tree-sitter-typescript v0.23.0
  *
+ * Local change, keep it when you update this file:
+ *   - `scan_glimmer_opening_tag` and its call in the `'<'` case of
+ *     `scan_automatic_semicolon`.
+ *
  * ***********************************/
 #include "tree_sitter/parser.h"
 
@@ -84,6 +88,25 @@ static bool scan_whitespace_and_comments(TSLexer *lexer, bool *scanned_comment) 
     }
 }
 
+/**
+ * Glimmer addition. In plain TypeScript, a `<` at the start of a line continues
+ * the expression on the line above. In GTS, `<template>` can start a class member
+ * or a statement, so an automatic semicolon goes before it.
+ *
+ * Skips the tag, so the semicolon stays zero-width where the caller marked its end.
+ * Returns false at the first character that is not part of `<template>`.
+ */
+static bool scan_glimmer_opening_tag(TSLexer *lexer) {
+    const char *opening_tag = "<template>";
+    for (unsigned i = 0; opening_tag[i] != '\0'; i++) {
+        if (lexer->lookahead != opening_tag[i]) {
+            return false;
+        }
+        skip(lexer);
+    }
+    return true;
+}
+
 static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, bool *scanned_comment) {
     lexer->result_symbol = AUTOMATIC_SEMICOLON;
     lexer->mark_end(lexer);
@@ -128,7 +151,6 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         case '*':
         case '%':
         case '>':
-        case '<':
         case '=':
         case '?':
         case '^':
@@ -137,6 +159,9 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         case '/':
         case ':':
             return false;
+
+        case '<':
+            return valid_symbols[AUTOMATIC_SEMICOLON] && scan_glimmer_opening_tag(lexer);
 
         case '{':
             if (valid_symbols[FUNCTION_SIGNATURE_AUTOMATIC_SEMICOLON]) {
