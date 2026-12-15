@@ -338,6 +338,161 @@ class Foo {
           (identifier))))))
 
 ============================================
+Class Component with Trailing Line Comment Before Template
+============================================
+
+class Foo {
+  foo = bar // Rendered below.
+  <template>{{this.foo}}</template>
+}
+
+----
+
+(program
+  (class_declaration
+    (type_identifier)
+    (class_body
+      (public_field_definition
+        (property_identifier)
+        (identifier))
+      (comment)
+      (glimmer_template
+        (glimmer_opening_tag
+          (glimmer_template_tag_name))
+        (raw_text)
+        (glimmer_closing_tag
+          (glimmer_template_tag_name))))))
+
+============================================
+Class Component with Generic Typed Field Without Semicolon
+============================================
+
+class Foo {
+  items: Array<string> = []
+  <template>{{this.items}}</template>
+}
+
+----
+
+(program
+  (class_declaration
+    (type_identifier)
+    (class_body
+      (public_field_definition
+        (property_identifier)
+        (type_annotation
+          (generic_type
+            (type_identifier)
+            (type_arguments
+              (predefined_type))))
+        (array))
+      (glimmer_template
+        (glimmer_opening_tag
+          (glimmer_template_tag_name))
+        (raw_text)
+        (glimmer_closing_tag
+          (glimmer_template_tag_name))))))
+
+============================================
+Template After Expression Statement Without Semicolon
+============================================
+
+foo
+<template>hi</template>
+
+----
+
+(program
+  (expression_statement
+    (identifier))
+  (expression_statement
+    (glimmer_template
+      (glimmer_opening_tag
+        (glimmer_template_tag_name))
+      (raw_text)
+      (glimmer_closing_tag
+        (glimmer_template_tag_name)))))
+
+============================================
+Template After Type Alias Without Semicolon
+============================================
+
+type T = Map<template, string>
+<template>hi</template>
+
+----
+
+(program
+  (type_alias_declaration
+    (type_identifier)
+    (generic_type
+      (type_identifier)
+      (type_arguments
+        (type_identifier)
+        (predefined_type))))
+  (expression_statement
+    (glimmer_template
+      (glimmer_opening_tag
+        (glimmer_template_tag_name))
+      (raw_text)
+      (glimmer_closing_tag
+        (glimmer_template_tag_name)))))
+
+============================================
+Type Argument Named template in Call
+============================================
+
+foo<template>();
+
+----
+
+(program
+  (expression_statement
+    (call_expression
+      (identifier)
+      (type_arguments
+        (type_identifier))
+      (arguments))))
+
+============================================
+Type Argument Named template in Annotation
+============================================
+
+let x: Array<template> = [];
+
+----
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (type_annotation
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier))))
+      (array))))
+
+============================================
+Type Argument Named template After Space
+============================================
+
+let x: Array <template> = [];
+
+----
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (type_annotation
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier))))
+      (array))))
+
+============================================
 JS Regex Evasion
 ============================================
 
