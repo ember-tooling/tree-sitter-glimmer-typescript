@@ -135,6 +135,209 @@ class InClass {
           (glimmer_template_tag_name))))))
 
 ============================================
+Class Component with Field Without Semicolon
+============================================
+
+class Foo {
+  foo = bar
+  <template>{{this.foo}}</template>
+}
+
+----
+
+(program
+  (class_declaration
+    (type_identifier)
+    (class_body
+      (public_field_definition
+        (property_identifier)
+        (identifier))
+      (glimmer_template
+        (glimmer_opening_tag
+          (glimmer_template_tag_name))
+        (raw_text)
+        (glimmer_closing_tag
+          (glimmer_template_tag_name))))))
+
+============================================
+Class Component with Typed Field Without Semicolon
+============================================
+
+class Foo {
+  foo: string
+  <template>{{this.foo}}</template>
+}
+
+----
+
+(program
+  (class_declaration
+    (type_identifier)
+    (class_body
+      (public_field_definition
+        (property_identifier)
+        (type_annotation
+          (predefined_type)))
+      (glimmer_template
+        (glimmer_opening_tag
+          (glimmer_template_tag_name))
+        (raw_text)
+        (glimmer_closing_tag
+          (glimmer_template_tag_name))))))
+
+============================================
+Class Component with Decorated Typed Field Without Semicolon
+============================================
+
+class Counter {
+  @tracked count: number = 0
+  <template>{{this.count}}</template>
+}
+
+----
+
+(program
+  (class_declaration
+    (type_identifier)
+    (class_body
+      (public_field_definition
+        (decorator
+          (identifier))
+        (property_identifier)
+        (type_annotation
+          (predefined_type))
+        (number))
+      (glimmer_template
+        (glimmer_opening_tag
+          (glimmer_template_tag_name))
+        (raw_text)
+        (glimmer_closing_tag
+          (glimmer_template_tag_name))))))
+
+============================================
+Class Component with Line Comment Before Template
+============================================
+
+class Foo {
+  foo = bar
+  // Rendered below.
+  <template>{{this.foo}}</template>
+}
+
+----
+
+(program
+  (class_declaration
+    (type_identifier)
+    (class_body
+      (public_field_definition
+        (property_identifier)
+        (identifier))
+      (comment)
+      (glimmer_template
+        (glimmer_opening_tag
+          (glimmer_template_tag_name))
+        (raw_text)
+        (glimmer_closing_tag
+          (glimmer_template_tag_name))))))
+
+============================================
+Class Component with Block Comment Before Template
+============================================
+
+class Foo {
+  foo = bar
+  /* Rendered below. */
+  <template>{{this.foo}}</template>
+}
+
+----
+
+(program
+  (class_declaration
+    (type_identifier)
+    (class_body
+      (public_field_definition
+        (property_identifier)
+        (identifier))
+      (comment)
+      (glimmer_template
+        (glimmer_opening_tag
+          (glimmer_template_tag_name))
+        (raw_text)
+        (glimmer_closing_tag
+          (glimmer_template_tag_name))))))
+
+============================================
+Abstract Class Component with Method Signature Without Semicolon
+============================================
+
+abstract class Foo {
+  abstract foo(): void
+  <template>{{this.foo}}</template>
+}
+
+----
+
+(program
+  (abstract_class_declaration
+    (type_identifier)
+    (class_body
+      (abstract_method_signature
+        (property_identifier)
+        (formal_parameters)
+        (type_annotation
+          (predefined_type)))
+      (glimmer_template
+        (glimmer_opening_tag
+          (glimmer_template_tag_name))
+        (raw_text)
+        (glimmer_closing_tag
+          (glimmer_template_tag_name))))))
+
+============================================
+Comparison Across Lines in Class Field
+============================================
+
+class Foo {
+  foo = a
+  < b
+}
+
+----
+
+(program
+  (class_declaration
+    (type_identifier)
+    (class_body
+      (public_field_definition
+        (property_identifier)
+        (binary_expression
+          (identifier)
+          (identifier))))))
+
+============================================
+Comparison Across Lines with Template-Prefixed Identifier
+============================================
+
+class Foo {
+  foo = a
+  <templateCount
+}
+
+----
+
+(program
+  (class_declaration
+    (type_identifier)
+    (class_body
+      (public_field_definition
+        (property_identifier)
+        (binary_expression
+          (identifier)
+          (identifier))))))
+
+============================================
 JS Regex Evasion
 ============================================
 
