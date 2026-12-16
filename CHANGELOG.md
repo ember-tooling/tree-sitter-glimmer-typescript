@@ -1,5 +1,23 @@
 # Changelog
 
+## Release (2026-12-16)
+
+* tree-sitter-glimmer-typescript 0.3.1 (patch)
+
+#### :bug: Bug Fix
+* `tree-sitter-glimmer-typescript`
+  * [#18](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/18) Insert an automatic semicolon before <template> after a line break ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### :house: Internal
+* `tree-sitter-glimmer-typescript`
+  * [#19](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/19) Update release-plan ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+  * [#17](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/17) Fix CI: setup-action v2, macos-latest, locked CLI and dependencies ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+  * [#12](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/12) Update the repository field ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+
+#### Committers: 2
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+- [@NullVoxPopuli](https://github.com/NullVoxPopuli)
+
 ## Release (2025-03-20)
 
 tree-sitter-glimmer-typescript 0.3.0 (minor)
