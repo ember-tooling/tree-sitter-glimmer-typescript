@@ -1,0 +1,5 @@
+allowBuilds:
+  tree-sitter: true
+  tree-sitter-cli: true
+  tree-sitter-javascript: false
+  tree-sitter-typescript: false
