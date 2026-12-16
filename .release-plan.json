@@ -1,17 +1,22 @@
 {
   "solution": {
     "tree-sitter-glimmer-typescript": {
-      "impact": "minor",
-      "oldVersion": "0.2.0",
-      "newVersion": "0.3.0",
+      "impact": "patch",
+      "oldVersion": "0.3.0",
+      "newVersion": "0.3.1",
+      "tagName": "latest",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Appears in changelog section :bug: Bug Fix"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2025-03-20)\n\ntree-sitter-glimmer-typescript 0.3.0 (minor)\n\n#### :rocket: Enhancement\n* `tree-sitter-glimmer-typescript`\n  * [#10](https://github.com/NullVoxPopuli/tree-sitter-glimmer-typescript/pull/10) Explore using external scanner for parsing <template> content ([@mogstad](https://github.com/mogstad))\n\n#### Committers: 1\n- Bjarne Mogstad ([@mogstad](https://github.com/mogstad))\n"
+  "description": "## Release (2026-12-16)\n\n* tree-sitter-glimmer-typescript 0.3.1 (patch)\n\n#### :bug: Bug Fix\n* `tree-sitter-glimmer-typescript`\n  * [#18](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/18) Insert an automatic semicolon before <template> after a line break ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### :house: Internal\n* `tree-sitter-glimmer-typescript`\n  * [#21](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/21) Fix workspace ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#20](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/20) Revert \"Prepare Release v0.3.1\" ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#13](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/13) Prepare Release v0.3.1 ([@github-actions[bot]](https://github.com/apps/github-actions))\n  * [#19](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/19) Update release-plan ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#17](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/17) Fix CI: setup-action v2, macos-latest, locked CLI and dependencies ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n  * [#12](https://github.com/ember-tooling/tree-sitter-glimmer-typescript/pull/12) Update the repository field ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n\n#### Committers: 3\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n- GitHub Actions [Bot] ([@github-actions](https://github.com/apps/github-actions))\n- [@NullVoxPopuli](https://github.com/NullVoxPopuli)\n"
 }
